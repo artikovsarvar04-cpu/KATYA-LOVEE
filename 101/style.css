@@ -1,0 +1,1148 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    overflow:hidden;
+
+    height:100vh;
+
+    font-family:'Poppins',sans-serif;
+
+    background:#050816;
+
+    color:white;
+
+}
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at top,#25315f 0%,#050816 70%);
+
+}
+
+.hero{
+
+    position:relative;
+
+    z-index:5;
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:30px;
+
+}
+
+h1{
+
+    font-size:60px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    margin-bottom:25px;
+
+}
+
+p{
+
+    max-width:650px;
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    opacity:.85;
+
+}
+
+.gift-button{
+
+    margin-top:60px;
+
+    width:170px;
+
+    height:170px;
+
+    border:none;
+
+    border-radius:50%;
+
+    font-size:75px;
+
+    cursor:pointer;
+
+    background:white;
+
+    transition:.35s;
+
+    box-shadow:
+    0 0 40px rgba(255,255,255,.25);
+
+}
+
+.gift-button:hover{
+
+    transform:scale(1.08);
+
+}
+
+span{
+
+    margin-top:20px;
+
+    opacity:.8;
+
+    letter-spacing:3px;
+
+}
+/* ----------------------- */
+/* ПОДАРОЧНАЯ КОРОБКА */
+/* ----------------------- */
+
+.gift-container{
+
+    margin-top:70px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+.gift-box{
+
+    position:relative;
+
+    width:180px;
+
+    height:180px;
+
+    cursor:pointer;
+
+    animation:float 3s ease-in-out infinite;
+
+}
+
+.box{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:180px;
+
+    height:120px;
+
+    background:#8f1633;
+
+    border-radius:10px;
+
+    box-shadow:
+
+    0 20px 40px rgba(0,0,0,.4);
+
+}
+
+.lid{
+
+    position:absolute;
+
+    top:25px;
+
+    left:-5px;
+
+    width:190px;
+
+    height:45px;
+
+    background:#b91f45;
+
+    border-radius:8px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+    transform-origin:left center;
+
+}
+
+.ribbon-vertical{
+
+    position:absolute;
+
+    left:82px;
+
+    top:0;
+
+    width:16px;
+
+    height:180px;
+
+    background:#ffd66e;
+
+}
+
+.ribbon-horizontal{
+
+    position:absolute;
+
+    left:0;
+
+    top:48px;
+
+    width:180px;
+
+    height:16px;
+
+    background:#ffd66e;
+
+}
+
+.click-text{
+
+    margin-top:30px;
+
+    font-size:18px;
+
+    letter-spacing:2px;
+
+    opacity:.8;
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.star{
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:twinkle 3s infinite;
+
+}
+
+@keyframes twinkle{
+
+    0%{
+        transform:scale(.5);
+        opacity:.2;
+    }
+
+    50%{
+        transform:scale(1.5);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(.5);
+        opacity:.2;
+    }
+
+}
+/* ---------- Сцена с письмом ---------- */
+
+#intro-overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(5,8,22,.92);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:100;
+
+    opacity:0;
+    pointer-events:none;
+
+}
+
+#intro-overlay.show{
+
+    opacity:1;
+    pointer-events:auto;
+
+}
+
+.intro-card{
+
+    width:min(700px,90%);
+    padding:50px;
+
+    background:rgba(255,255,255,.06);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    text-align:center;
+
+}
+
+.intro-card h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:48px;
+
+    margin-bottom:30px;
+
+}
+
+.intro-text p{
+
+    margin:18px 0;
+
+    font-size:20px;
+
+}
+
+#continue-btn{
+
+    margin-top:35px;
+
+    padding:16px 34px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    background:#ffd76b;
+
+    transition:.3s;
+
+}
+
+#continue-btn:hover{
+
+    transform:scale(1.05);
+
+}
+
+.hidden{
+
+    display:flex;
+
+}
+/* ---------- Свет внутри коробки ---------- */
+
+
+.gold-light{
+
+    position:fixed;
+
+    width:300px;
+
+    height:300px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+        circle,
+        rgba(255,220,120,.9),
+        rgba(255,180,50,.3),
+        transparent 70%
+    );
+
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    pointer-events:none;
+
+    z-index:200;
+
+}
+/* ------------------------
+   СЦЕНА С ЗАПИСКАМИ
+------------------------- */
+
+
+#notes-scene{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle at center,
+        #3a2415,
+        #120b08
+    );
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+}
+
+
+.table{
+    overflow:hidden;
+
+    position:relative;
+
+    width:80%;
+
+    height:55%;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #5b321c,
+        #2b160b
+    );
+
+
+    border-radius:20px;
+
+
+    box-shadow:
+
+    0 30px 80px rgba(0,0,0,.6);
+
+
+}
+
+
+.note{
+    
+    transition:
+transform .3s ease,
+box-shadow .3s ease;
+
+
+
+
+    position:absolute;
+
+    width:130px;
+
+    height:90px;
+
+
+    background:#fff3d6;
+
+
+    border-radius:8px;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    font-size:35px;
+
+
+    cursor:pointer;
+
+
+    box-shadow:
+
+    0 15px 30px rgba(0,0,0,.3);
+
+
+    transition:.3s;
+
+}
+
+
+.note:hover{
+
+    transform:
+
+    translateY(-10px)
+
+    rotate(3deg);
+
+}
+
+
+.note1{
+
+    top:25%;
+
+    left:20%;
+
+    transform:rotate(-8deg);
+
+}
+
+
+.note2{
+
+    top:40%;
+
+    left:45%;
+
+    transform:rotate(5deg);
+
+}
+
+
+.note3{
+
+    top:20%;
+
+    right:20%;
+
+    transform:rotate(-4deg);
+
+}
+
+
+
+.notes-title{
+
+    position: absolute;
+
+    top: 5%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    text-align:center;
+
+    color:white;
+
+    z-index:1000;
+
+}
+#notes-container{
+    z-index:1;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+    z-index:2;
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+
+.note{
+    
+
+    animation:
+floating 4s ease-in-out infinite;
+
+    z-index:1;
+
+    position:absolute;
+
+    width:130px;
+
+    height:90px;
+
+
+    background:#fff3d6;
+
+
+    border-radius:10px;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    cursor:pointer;
+
+
+    font-size:35px;
+
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.35);
+
+
+    animation:noteFloat 4s infinite ease-in-out;
+
+}
+
+
+@keyframes noteFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+}
+/* ------------------------
+ ОТКРЫТАЯ ЗАПИСКА
+------------------------- */
+
+
+#note-modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(8px);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:300;
+
+}
+
+
+
+.opened-note{
+
+    width:min(600px,85%);
+
+    background:#fff3d6;
+
+    color:#3b2415;
+
+    padding:50px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transform:scale(.5);
+
+}
+
+
+
+.opened-note h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:45px;
+
+}
+
+
+
+.opened-note p{
+    perspective:1000px;
+
+transform-style:preserve-3d;
+
+    margin-top:30px;
+
+    font-size:24px;
+
+    line-height:1.6;
+
+}
+
+
+
+#close-note{
+
+    margin-top:35px;
+
+    padding:14px 30px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    background:#b91f45;
+
+    color:white;
+
+    font-size:17px;
+
+}
+#progress{
+
+    margin-top:20px;
+
+    font-size:20px;
+
+    opacity:.8;
+
+    letter-spacing:1px;
+
+}
+.opened-note p{
+
+    animation: textAppear .8s ease;
+
+}
+
+
+@keyframes textAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+.note:hover{
+
+    transform:
+    translateY(-12px)
+    rotate(0deg)
+    scale(1.08);
+
+    box-shadow:
+    0 25px 45px rgba(0,0,0,.4);
+
+}
+@keyframes floating{
+
+    0%,100%{
+
+        margin-top:0;
+
+    }
+
+
+    50%{
+
+        margin-top:-6px;
+
+    }
+
+}
+.special-note{
+
+    box-shadow:
+    0 0 50px rgba(255,215,100,.8);
+
+    animation:
+    specialGlow 2s infinite;
+
+}
+
+
+@keyframes specialGlow{
+
+    0%,100%{
+
+        box-shadow:
+        0 0 30px rgba(255,215,100,.5);
+
+    }
+
+
+    50%{
+
+        box-shadow:
+        0 0 70px rgba(255,215,100,1);
+
+    }
+
+}
+#final-scene{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle,
+        #3b1725,
+        #08040a
+    );
+
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:500;
+
+    color:white;
+
+    text-align:center;
+
+}
+
+
+.final-content h1{
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+
+
+    font-size:70px;
+
+}
+
+
+.final-content p{
+
+    font-size:25px;
+
+    max-width:600px;
+
+    line-height:1.6;
+
+}
+
+
+.heart{
+
+    font-size:100px;
+
+    margin-top:40px;
+
+    animation:
+
+    heartbeat 1.5s infinite;
+
+}
+
+
+@keyframes heartbeat{
+
+
+    0%,100%{
+
+        transform:scale(1);
+
+    }
+
+
+    50%{
+
+        transform:scale(1.2);
+
+    }
+
+}
+.heart-particle{
+
+
+    position:fixed;
+
+    top:-50px;
+
+
+    font-size:25px;
+
+
+    z-index:600;
+
+
+    animation:
+    fall 8s linear infinite;
+
+
+}
+
+
+@keyframes fall{
+
+
+    from{
+
+        transform:
+        translateY(-50px)
+        rotate(0deg);
+
+        opacity:1;
+
+    }
+
+
+    to{
+
+        transform:
+        translateY(110vh)
+        rotate(360deg);
+
+
+        opacity:0;
+
+    }
+
+}
+.letter{
+
+    position:relative;
+z-index:700;
+
+
+   
+
+    background:#fff8e7;
+
+
+    color:#3b2630;
+
+
+    width:600px;
+
+
+    max-width:90%;
+
+
+    padding:50px;
+
+
+    border-radius:15px;
+
+
+    box-shadow:
+
+    0 30px 80px rgba(0,0,0,.5);
+
+
+    text-align:center;
+
+
+    transform-origin:center;
+
+
+}
+
+
+.letter-top{
+
+
+    font-size:60px;
+
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+.letter h1{
+
+
+    font-family:
+
+    'Cormorant Garamond',
+
+    serif;
+
+
+    font-size:45px;
+
+
+}
+
+
+
+#final-text{
+
+
+    font-size:20px;
+
+
+    line-height:1.8;
+
+
+    margin-top:30px;
+
+
+}
+
+
+
+.signature{
+
+
+    margin-top:40px;
+
+
+    font-size:25px;
+
+
+    font-style:italic;
+
+
+}
+#restart-btn{
+
+
+    margin-top:40px;
+
+
+    padding:15px 35px;
+
+
+    border:none;
+
+
+    border-radius:50px;
+
+
+    background:#b76e79;
+
+
+    color:white;
+
+
+    font-size:18px;
+
+
+    cursor:pointer;
+
+
+    transition:.3s;
+
+
+}
+
+
+#restart-btn:hover{
+
+
+    transform:scale(1.08);
+
+
+}
+#reset-btn{
+
+    margin-top:20px;
+
+    padding:12px 30px;
+
+    border:1px solid white;
+
+    border-radius:50px;
+
+    background:transparent;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+#reset-btn:hover{
+
+    transform:scale(1.05);
+
+}
